@@ -1,0 +1,370 @@
+/* ==========================================================================
+   Pinboard — design tokens
+   A corkboard aesthetic: warm cork texture, paper notes, brass pins.
+   ========================================================================== */
+
+:root {
+  --cork: #a97a4b;
+  --cork-dark: #8f6339;
+  --cork-grain: rgba(0, 0, 0, 0.08);
+  --paper-shadow: rgba(43, 26, 10, 0.28);
+
+  --note-yellow: #f6e59a;
+  --note-yellow-edge: #e9d179;
+  --note-pink: #f4b8c4;
+  --note-pink-edge: #ea99aa;
+  --note-mint: #a9d8bd;
+  --note-mint-edge: #86c29f;
+  --note-sky: #a8c9e6;
+  --note-sky-edge: #86adcf;
+  --note-peach: #f2bd93;
+  --note-peach-edge: #e6a06c;
+
+  --ink: #362a1c;
+  --ink-soft: rgba(54, 42, 28, 0.62);
+  --brass: #d1a24a;
+  --error: #a4392a;
+
+  --font-display: 'Caveat', 'Segoe Script', cursive;
+  --font-body: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  --gutter: clamp(20px, 4vw, 48px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--cork);
+  background-image:
+    radial-gradient(var(--cork-grain) 1px, transparent 1.4px),
+    radial-gradient(var(--cork-grain) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Layout shell
+   ------------------------------------------------------------------------- */
+
+.cork {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) var(--gutter) 72px;
+}
+
+.cork__header {
+  max-width: 620px;
+  margin: 0 auto clamp(36px, 5vw, 56px);
+  text-align: center;
+}
+
+.cork__eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(54, 42, 28, 0.65);
+  margin: 0 0 10px;
+}
+
+.cork__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  line-height: 1;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.cork__subtitle {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(54, 42, 28, 0.75);
+  margin: 0 auto 28px;
+  max-width: 46ch;
+}
+
+/* -------------------------------------------------------------------------
+   Composer
+   ------------------------------------------------------------------------- */
+
+.composer {
+  background: #fffdf7;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 16px 32px -18px rgba(43, 26, 10, 0.5);
+  text-align: left;
+}
+
+.composer__input {
+  width: 100%;
+  resize: vertical;
+  min-height: 64px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.composer__input::placeholder {
+  color: rgba(54, 42, 28, 0.4);
+}
+
+.composer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(54, 42, 28, 0.15);
+}
+
+.composer__mic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid rgba(54, 42, 28, 0.18);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.composer__mic svg {
+  width: 14px;
+  height: 14px;
+}
+
+.composer__mic:hover {
+  border-color: var(--brass);
+}
+
+.composer__mic--live {
+  border-color: var(--error);
+  color: var(--error);
+  animation: mic-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes mic-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(164, 57, 42, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(164, 57, 42, 0);
+  }
+}
+
+.composer__add {
+  background: var(--ink);
+  color: #fffdf7;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 22px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, background 160ms ease;
+}
+
+.composer__add:hover:not(:disabled) {
+  background: #4a3a26;
+}
+
+.composer__add:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.composer__add:disabled {
+  background: rgba(54, 42, 28, 0.25);
+  cursor: not-allowed;
+}
+
+.composer__hint {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: rgba(54, 42, 28, 0.55);
+}
+
+.composer__hint--error {
+  color: var(--error);
+}
+
+/* -------------------------------------------------------------------------
+   Masonry board
+   ------------------------------------------------------------------------- */
+
+.board {
+  column-count: 4;
+  column-gap: clamp(16px, 2.5vw, 28px);
+}
+
+@media (max-width: 1024px) {
+  .board {
+    column-count: 3;
+  }
+}
+
+@media (max-width: 720px) {
+  .board {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 460px) {
+  .board {
+    column-count: 1;
+  }
+}
+
+.empty-board {
+  text-align: center;
+  color: rgba(54, 42, 28, 0.6);
+  padding: 48px 20px;
+  font-size: 0.95rem;
+}
+
+/* -------------------------------------------------------------------------
+   Note card
+   ------------------------------------------------------------------------- */
+
+.note {
+  break-inside: avoid;
+  margin: 0 0 clamp(16px, 2.5vw, 28px);
+  padding: 20px 18px 16px;
+  border-radius: 3px;
+  position: relative;
+  box-shadow: 0 10px 20px -10px var(--paper-shadow);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.note:nth-child(3n) {
+  transform: rotate(-1.4deg);
+}
+
+.note:nth-child(3n + 1) {
+  transform: rotate(1deg);
+}
+
+.note:nth-child(3n + 2) {
+  transform: rotate(-0.4deg);
+}
+
+.note:hover {
+  transform: rotate(0deg) translateY(-3px) scale(1.015);
+  box-shadow: 0 18px 30px -14px var(--paper-shadow);
+  z-index: 2;
+}
+
+.note--enter {
+  animation: note-drop 360ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+@keyframes note-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.note__pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3d0, var(--brass) 65%, #a97a26 100%);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.35);
+}
+
+.note__text {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 6px 0 18px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.note__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.note__date {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.note__delete {
+  background: rgba(54, 42, 28, 0.08);
+  border: none;
+  border-radius: 999px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.note__delete svg {
+  width: 13px;
+  height: 13px;
+}
+
+.note__delete:hover {
+  background: var(--error);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+/* Note color variants */
+
+.note--yellow { background: var(--note-yellow); border-bottom: 3px solid var(--note-yellow-edge); }
+.note--pink   { background: var(--note-pink);   border-bottom: 3px solid var(--note-pink-edge); }
+.note--mint   { background: var(--note-mint);   border-bottom: 3px solid var(--note-mint-edge); }
+.note--sky    { background: var(--note-sky);    border-bottom: 3px solid var(--note-sky-edge); }
+.note--peach  { background: var(--note-peach);  border-bottom: 3px solid var(--note-peach-edge); }
